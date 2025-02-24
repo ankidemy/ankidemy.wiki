@@ -4,7 +4,7 @@ Bienvenido a la wiki oficial de Ankidemy. Aquí encontrarás toda la documentaci
 
 ## 📋 Índice General
 
-### 1. [Visión General](./vision-general.md)
+### 1. [Visión General](Visión-General.md)
 - Descripción del Proyecto
 - Objetivos y Alcance
 - Arquitectura General
