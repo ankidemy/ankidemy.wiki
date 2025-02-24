@@ -10,7 +10,7 @@ Bienvenido a la wiki oficial de Ankidemy. Aquí encontrarás toda la documentaci
 - Arquitectura General
 - Stack Tecnológico
 
-### 2. [Diseño y Modelado](./diseno-modelado.md)
+### 2. [Diseño y Modelado](Diseño-y-modelado)
 - [Consideraciones de Diseño](./consideraciones.md)
 - [Arquitectura del Sistema](./arquitectura.md)
 - [Modelo Entidad-Relación](./modelo-er.md)
