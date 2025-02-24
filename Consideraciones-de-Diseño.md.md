@@ -1,1 +1,1 @@
-# Arquitectura del Sistema
+# Consideraciones de Diseño
