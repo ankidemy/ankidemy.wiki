@@ -13,7 +13,7 @@ Bienvenido a la wiki oficial de Ankidemy. Aquí encontrarás toda la documentaci
 ### 2. [Diseño y Modelado](Diseño-y-Modelado)
 - [Consideraciones de Diseño](./consideraciones.md)
 - [Arquitectura del Sistema](./arquitectura.md)
-- [Modelo Entidad-Relación](./modelo-er.md)
+- [Modelo Entidad-Relación](Modelo-Entidad-Relación)
 - [Diagramas UML](./diagramas-uml)
 
 
