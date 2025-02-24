@@ -14,7 +14,7 @@ Bienvenido a la wiki oficial de Ankidemy. Aquí encontrarás toda la documentaci
 - [Consideraciones de Diseño](./consideraciones.md)
 - [Arquitectura del Sistema](./arquitectura.md)
 - [Modelo Entidad-Relación](./modelo-er.md)
-- [Diagramas UML](./diagramas-uml.md)
+- [Diagramas UML](./diagramas-uml)
 
 
 ### 3. Guía de Desarrollo
