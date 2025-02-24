@@ -61,7 +61,7 @@ Se encarga de la creación y compartición de Temarios entre usuarios.
 Punto de entrada al sistema implementado mediante la librería Gin de Go para establecer el servidor.
 
 <div align="center">
-  <img src="https://github.com/ankidemy/ankidemy/blob/main/Docs/Diagramas/Modulo7.png" alt="Módulo Main">
+  <img src="https://github.com/ankidemy/ankidemy/blob/main/Docs/Diagramas/Modulo6.png" alt="Módulo Main">
 </div>
 
 ### Módulo 7: UI
