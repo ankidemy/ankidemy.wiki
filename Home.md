@@ -15,7 +15,7 @@ Bienvenido a la wiki oficial de Ankidemy. Aquí encontrarás toda la documentaci
 - [Arquitectura del Sistema](Arquitectura.md)
 - [Modelo Entidad-Relación](Modelo-Entidad-Relación)
 - [Diagramas UML](./diagramas-uml)
-- [Esquemas de Página](Esquema.md)
+- [Esquema de Página](Esquema.md)
 
 ### 3. Guía de Desarrollo
 - Configuración del Entorno de Desarrollo
