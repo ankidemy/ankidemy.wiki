@@ -11,8 +11,8 @@ Bienvenido a la wiki oficial de Ankidemy. Aquí encontrarás toda la documentaci
 - Stack Tecnológico
 
 ### 2. [Diseño y Modelado](Diseño-y-Modelado)
-- [Consideraciones de Diseño](./consideraciones.md)
-- [Arquitectura del Sistema](./arquitectura.md)
+- [Consideraciones de Diseño](Consideraciones-de-Diseño.md)
+- [Arquitectura del Sistema](Arquitectura.md)
 - [Modelo Entidad-Relación](Modelo-Entidad-Relación)
 - [Diagramas UML](./diagramas-uml)
 
