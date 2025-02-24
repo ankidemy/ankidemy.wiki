@@ -10,11 +10,11 @@ Bienvenido a la wiki oficial de Ankidemy. Aquí encontrarás toda la documentaci
 - Arquitectura General
 - Stack Tecnológico
 
-### 2. [Diseño y Modelado](./diseno-modelado/README.md)
-- [Consideraciones de Diseño](./diseno-modelado/consideraciones.md)
-- [Arquitectura del Sistema](./diseno-modelado/arquitectura.md)
-- [Modelo Entidad-Relación](./diseno-modelado/modelo-er.md)
-- [Diagramas UML](./diseno-modelado/diagramas-uml.md)
+### 2. [Diseño y Modelado](./diseno-modelado.md)
+- [Consideraciones de Diseño](./consideraciones.md)
+- [Arquitectura del Sistema](./arquitectura.md)
+- [Modelo Entidad-Relación](./modelo-er.md)
+- [Diagramas UML](./diagramas-uml.md)
 
 
 ### 3. Guía de Desarrollo
