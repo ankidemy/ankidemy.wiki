@@ -12,11 +12,11 @@ Bienvenido a la wiki oficial de Ankidemy. Aquí encontrarás toda la documentaci
 - [Especificaciones de Producto Mínimo Viable](Especificaciones)
 
 ### 2. [Diseño y Modelado](Diseño-y-Modelado)
-- [Consideraciones de Diseño](Consideraciones-de-Diseño.md)
-- [Arquitectura del Sistema](Arquitectura.md)
-- [Modelo Entidad-Relación](Modelo-Entidad-Relación)
-- [Diagramas UML](./diagramas-uml)
-- [Esquema de Página](Esquema.md)
+- [Consideraciones de Diseño](Consideraciones-de-Diseño.md) :construction:
+- [Arquitectura del Sistema](Arquitectura.md) :construction:
+- [Modelo Entidad-Relación](Modelo-Entidad-Relación) :construction:
+- [Diagramas UML](./diagramas-uml) :construction:
+- [Esquema de Página](Esquema.md) :construction:
 
 ### 3. Guía de Desarrollo
 - Configuración del Entorno de Desarrollo
