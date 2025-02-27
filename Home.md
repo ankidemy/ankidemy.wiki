@@ -14,7 +14,7 @@ Bienvenido a la wiki oficial de Ankidemy. Aquí encontrarás toda la documentaci
 ### 2. [Diseño y Modelado](Diseño-y-Modelado)
 - [Consideraciones de Diseño](Consideraciones-de-Diseño.md) :construction:
 - [Arquitectura del Sistema](Arquitectura.md) :construction:
-- [Modelo Entidad-Relación](Modelo-Entidad-Relación) :construction:
+- [Modelo Entidad-Relación](Modelo-Entidad-Relación.md) :construction:
 - [Diagramas UML](./diagramas-uml) :construction:
 - [Esquema de Página](Esquema.md) :construction:
 
@@ -24,7 +24,7 @@ Bienvenido a la wiki oficial de Ankidemy. Aquí encontrarás toda la documentaci
 - Herramientas de Desarrollo
 
 ### 4. Control de Versiones
-- [Flujo de Trabajo GitFlow](/Gitflow)
+- [Flujo de Trabajo GitFlow](/Gitflow.md)
 - Guía de Contribución
 - Convenciones de Commits
 - Proceso de Pull Requests
