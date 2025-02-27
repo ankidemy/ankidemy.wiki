@@ -9,6 +9,7 @@ Bienvenido a la wiki oficial de Ankidemy. Aquí encontrarás toda la documentaci
 - Objetivos y Alcance
 - Arquitectura General
 - Stack Tecnológico
+- [Especificaciones de Producto Mínimo Viable](Especificaciones)
 
 ### 2. [Diseño y Modelado](Diseño-y-Modelado)
 - [Consideraciones de Diseño](Consideraciones-de-Diseño.md)
