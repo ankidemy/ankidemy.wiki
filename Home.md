@@ -24,7 +24,7 @@ Bienvenido a la wiki oficial de Ankidemy. Aquí encontrarás toda la documentaci
 - Herramientas de Desarrollo
 
 ### 4. Control de Versiones
-- Flujo de Trabajo GitFlow
+- [Flujo de Trabajo GitFlow](/Gitflow)
 - Guía de Contribución
 - Convenciones de Commits
 - Proceso de Pull Requests
