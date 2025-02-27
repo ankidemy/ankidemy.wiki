@@ -7,7 +7,7 @@ El modelo de datos de Ankidemy se basa en tres entidades principales: Usuario, T
 2. Como **alumno** que estudia los temarios
 
 <div align="center">
-  <img src="https://github.com/ankidemy/ankidemy/blob/main/Docs/Diagramas/Diagrama-ER.png" alt="Diagrama Entidad-Relación">
+  <img src="https://github.com/ankidemy/ankidemy/wiki/Diagramas/Diagrama-ER.png" alt="Diagrama Entidad-Relación">
 </div>
 
 Las relaciones clave del modelo incluyen:
@@ -19,56 +19,56 @@ Las relaciones clave del modelo incluyen:
 La arquitectura general del sistema está compuesta por varios módulos que trabajan en conjunto para proporcionar la funcionalidad completa de la aplicación.
 
 <div align="center">
-  <img src="https://github.com/ankidemy/ankidemy/blob/main/Docs/Diagramas/Diagrama-Modulos.png" alt="Diagrama General de Módulos">
+  <img src="https://github.com/ankidemy/ankidemy/wiki/Diagramas/Diagrama-Modulos.png" alt="Diagrama General de Módulos">
 </div>
 
 ### Módulo 1: BD Administrador
 Este módulo gestiona la conexión con la base de datos y proporciona las operaciones básicas CRUD (Crear, Leer, Actualizar, Eliminar) a los demás módulos del sistema.
 
 <div align="center">
-  <img src="https://github.com/ankidemy/ankidemy/blob/main/Docs/Diagramas/Modulo1.png" alt="Módulo BD Administrador">
+  <img src="https://github.com/ankidemy/ankidemy/wiki/Diagramas/Modulo1.png" alt="Módulo BD Administrador">
 </div>
 
 ### Módulo 2: Autenticación
 Encargado de manejar el inicio de sesión de usuarios, verificando las credenciales e iniciando la sesión cuando corresponda.
 
 <div align="center">
-  <img src="https://github.com/ankidemy/ankidemy/blob/main/Docs/Diagramas/Modulo2.png" alt="Módulo Autenticación">
+  <img src="https://github.com/ankidemy/ankidemy/wiki/Diagramas/Modulo2.png" alt="Módulo Autenticación">
 </div>
 
 ### Módulo 3: ED Temas y Jerarquía
 Proporciona la estructura de datos para la gráfica de conocimientos y gestiona la transmisión de cambios entre la sesión del usuario y la base de datos.
 
 <div align="center">
-  <img src="https://github.com/ankidemy/ankidemy/blob/main/Docs/Diagramas/Modulo3.png" alt="Módulo ED Temas y Jerarquía">
+  <img src="https://github.com/ankidemy/ankidemy/wiki/Diagramas/Modulo3.png" alt="Módulo ED Temas y Jerarquía">
 </div>
 
 ### Módulo 4: Sesión de Estudio
 Módulo principal para el modo de estudio. El objeto SesiónRevisión utiliza el ElectorTema para seleccionar ejercicios basándose en el avance del usuario y en el concepto de repetición espaciada.
 
 <div align="center">
-  <img src="https://github.com/ankidemy/ankidemy/blob/main/Docs/Diagramas/Modulo4.png" alt="Módulo Sesión de Estudio">
+  <img src="https://github.com/ankidemy/ankidemy/wiki/Diagramas/Modulo4.png" alt="Módulo Sesión de Estudio">
 </div>
 
 ### Módulo 5: Compartir
 Se encarga de la creación y compartición de Temarios entre usuarios.
 
 <div align="center">
-  <img src="https://github.com/ankidemy/ankidemy/blob/main/Docs/Diagramas/Modulo5.png" alt="Módulo Compartir">
+  <img src="https://github.com/ankidemy/ankidemy/wiki/Diagramas/Modulo5.png" alt="Módulo Compartir">
 </div>
 
 ### Módulo 6: Main
 Punto de entrada al sistema implementado mediante la librería Gin de Go para establecer el servidor.
 
 <div align="center">
-  <img src="https://github.com/ankidemy/ankidemy/blob/main/Docs/Diagramas/Modulo6.png" alt="Módulo Main">
+  <img src="https://github.com/ankidemy/ankidemy/wiki/Diagramas/Modulo6.png" alt="Módulo Main">
 </div>
 
 ### Módulo 7: UI
 Módulo encargado de la interfaz gráfica de usuario.
 
 <div align="center">
-  <img src="https://github.com/ankidemy/ankidemy/blob/main/Docs/Diagramas/Modulo7.png" alt="Módulo UI">
+  <img src="https://github.com/ankidemy/ankidemy/wiki/Diagramas/Modulo7.png" alt="Módulo UI">
 </div>
 
 
