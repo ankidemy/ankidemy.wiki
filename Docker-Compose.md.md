@@ -223,22 +223,36 @@ docker compose up
 
 **Nota**: Estos puertos pueden cambiar según las necesidades del equipo. Siempre consulta el archivo `docker-compose.yml` para confirmar los puertos actuales.
 
-## Comandos de Makefile
+<html><head></head><body><h2>Comandos de Makefile</h2>
+<p>Nuestro proyecto incluye un Makefile para simplificar las operaciones comunes:</p>
 
-Nuestro proyecto incluye un Makefile para simplificar las operaciones comunes:
+Comando | Descripción
+-- | --
+make up | Inicia todos los servicios (optimizado para velocidad)
+make up-build | Inicia todos los servicios con compilaciones nuevas
+make down | Detiene todos los servicios
+make restart | Reinicia todos los servicios (sin reconstruir)
+make logs | Muestra los logs de todos los servicios
+make logs-[servicio] | Muestra los logs de un servicio específico
+make up-dev | Inicia los servicios en modo desarrollo
+make up-dev-logs | Inicia los servicios en modo desarrollo con logs
+make down-dev | Detiene los servicios en modo desarrollo
+make dev-[servicio] | Inicia un servicio específico en modo desarrollo
+make dev-server-watch | Recarga en vivo para desarrollo del servidor
+make dev-client-watch | Recarga en vivo para desarrollo del cliente
+make debug-up | Inicia con salida de depuración habilitada
+make debug-[servicio] | Depura un servicio específico (reconstruye sin caché)
+make rebuild-server | Reconstruye el servicio del servidor (sin caché)
+make rebuild-client | Reconstruye el servicio del cliente (sin caché)
+make reset-db | Solicita confirmación antes de reiniciar la base de datos
+make clean | Limpia solo los contenedores
+make clean-all | Limpia contenedores e imágenes
+make purge | Limpia todo incluyendo volúmenes (PELIGROSO)
+make status | Muestra el estado de los contenedores
+make stats | Muestra el uso de recursos de los contenedores
+make setup | Crea la estructura de directorios del proyecto (si es necesario)
 
-| Comando          | Descripción                                                    |
-|------------------|----------------------------------------------------------------|
-| `make dev`       | Inicia el entorno de desarrollo con hot-reloading            |
-| `make prod`      | Inicia el entorno de producción                                |
-| `make build`     | Construye todas las imágenes para producción                     |
-| `make clean`     | Detiene y elimina todos los contenedores                       |
-| `make rebuild`   | Reconstruye todas las imágenes sin usar caché                   |
-| `make logs`      | Muestra los logs de todos los servicios                       |
-| `make test`      | Ejecuta pruebas en todos los servicios                          |
-| `make shell-client` | Abre una shell en el contenedor del cliente                    |
-| `make shell-server` | Abre una shell en el contenedor del servidor                   |
-| `make db-shell`    | Abre una shell SQL en la base de datos                        |
+</body></html>
 
 ## Comandos Útiles de Docker Compose
 
