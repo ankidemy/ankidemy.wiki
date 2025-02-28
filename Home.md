@@ -43,7 +43,7 @@ Bienvenido a la wiki oficial de Ankidemy. Aquí encontrarás toda la documentaci
 
 ### 7. Despliegue
 - Ambientes de Despliegue
-- Configuración de Docker
+- [Flujo de trabajo con Docker Compose](./Docker-Compose)
 - CI/CD Pipeline
 
 ### 8. Mantenimiento
