@@ -15,7 +15,7 @@
 
 ## Introducción
 
-Docker Compose es una herramienta para definir y gestionar aplicaciones multi-contenedor. Nos permite desplegar todos los componentes de nuestra aplicación (cliente, servidor, base de datos, etc.) de manera consistente y reproducible a través de un archivo de configuración YAML.
+Docker Compose es una herramienta para definir y gestionar aplicaciones multi-contenedor. Nos permite desplegar todos los componentes de nuestra aplicación (cliente, servidor, base de datos) de manera consistente y reproducible a través de un archivo de configuración YAML.
 
 En Ankidemy, utilizamos Docker Compose para garantizar que todos los miembros del equipo trabajen en un entorno idéntico, evitando problemas como "funciona en mi máquina". Además, facilita enormemente la transición entre entornos de desarrollo y producción.
 
@@ -48,25 +48,24 @@ Nuestro proyecto tiene la siguiente estructura de directorios:
 ```
 .
 ├── client                 # Frontend (Next.js)
-│   ├── Dockerfile
-│   ├── .dockerignore
-│   ├── next.config.js
+│   ├── Dockerfile         # Producción
+│   ├── Dockerfile.dev     # Desarrollo
 │   ├── package.json
-│   └── pages
+│   ├── tsconfig.json
+│   └── src                # Código fuente Next.js
 ├── db                     # Base de datos
 │   ├── Dockerfile
-│   └── init-scripts
+│   ├── dev-config         # Configuración PostgreSQL para desarrollo
+│   └── init-scripts       # Scripts de inicialización
+├── server                 # Backend (Go/Gin)
+│   ├── Dockerfile         # Producción
+│   ├── Dockerfile.dev     # Desarrollo  
+│   ├── go.mod
+│   └── main.go
 ├── docker-compose.dev.yml # Configuración de desarrollo
 ├── docker-compose.yml     # Configuración de producción
 ├── .env                   # Variables de entorno
-├── Makefile               # Comandos automatizados
-├── nginx                  # Servidor proxy
-│   ├── Dockerfile
-│   └── nginx.conf
-└── server                 # Backend (Go)
-    ├── Dockerfile
-    ├── go.mod
-    └── main.go
+└── Makefile               # Comandos automatizados
 ```
 
 ## Configuración de Servicios
@@ -82,85 +81,81 @@ En nuestro proyecto utilizamos dos archivos principales para configurar los ento
 
 #### Cliente (Next.js)
 
-El servicio `client` está basado en Next.js y se encarga de la interfaz de usuario. En el entorno de desarrollo, se despliega con hot-reloading habilitado para que los cambios en el código se reflejen inmediatamente sin necesidad de reiniciar el contenedor.
+El servicio `client` está basado en Next.js 15 con React 19 y se encarga de la interfaz de usuario. En el entorno de desarrollo, se despliega con hot-reloading habilitado para que los cambios en el código se reflejen inmediatamente sin necesidad de reiniciar el contenedor.
 
-```
+```yaml
 # Ejemplo de configuración del cliente en docker-compose.dev.yml
 client:
   build:
     context: ./client
-    dockerfile: Dockerfile
+    dockerfile: Dockerfile.dev
   volumes:
     - ./client:/app
     - /app/node_modules
+    - /app/.next
   ports:
-    - "3000:3000"
+    - "${CLIENT_PORT:-3000}:3000"
   environment:
     - NODE_ENV=development
-    - API_URL=http://server:5000
+    - NEXT_PUBLIC_API_URL=http://localhost:${SERVER_PORT:-8080}
+  command: npm run dev
 ```
 
-#### Servidor (Go)
+#### Servidor (Go/Gin)
 
-El servicio `server` implementa nuestra API REST en Go. Se comunica con la base de datos y expone endpoints para que el cliente pueda interactuar con ellos.
+El servicio `server` implementa nuestra API REST en Go utilizando el framework Gin. Se comunica directamente con el cliente y la base de datos sin necesidad de un proxy intermedio.
 
-```
+```yaml
 # Ejemplo de configuración del servidor en docker-compose.dev.yml
 server:
-  build:
-    context: ./server
-    dockerfile: Dockerfile
+  image: golang:1.21-alpine
+  working_dir: /app
   volumes:
-    - ./server:/app
+    - ./server:/app:cached
+    - server_go_mod_cache:/go/pkg/mod
+    - server_go_build_cache:/root/.cache/go-build
   ports:
-    - "5000:5000"
+    - "${SERVER_PORT:-8080}:${SERVER_PORT:-8080}"
+    - "2345:2345"  # Puerto para depuración
   environment:
+    - APP_ENV=development
+    - GIN_MODE=debug
     - DB_HOST=db
-    - DB_PORT=5432
-    - DB_USER=postgres
-    - DB_PASSWORD=postgres
-    - DB_NAME=ankidemy
-  depends_on:
-    - db
+    - DB_USER=${DB_USER}
+    - DB_PASSWORD=${DB_PASSWORD}
+    - DB_NAME=${DB_NAME}
+    - DB_PORT=${DB_PORT}
+    - SERVER_PORT=${SERVER_PORT:-8080}
+  command: >
+    sh -c "apk add --no-cache git && cd /app && go mod download && go build -o ./tmp/main . && ./tmp/main"
 ```
 
 #### Base de Datos (PostgreSQL)
 
 El servicio `db` proporciona una base de datos PostgreSQL para almacenar datos de la aplicación. Los scripts de inicialización en `db/init-scripts/` se ejecutan automáticamente la primera vez que se crea el contenedor.
 
-```
+```yaml
 # Ejemplo de configuración de la base de datos
 db:
-  image: postgres:13
-  volumes:
-    - db-data:/var/lib/postgresql/data
-    - ./db/init-scripts:/docker-entrypoint-initdb.d
-  environment:
-    - POSTGRES_USER=postgres
-    - POSTGRES_PASSWORD=postgres
-    - POSTGRES_DB=ankidemy
-```
-
-#### Nginx (Servidor Proxy)
-
-En el entorno de producción, utilizamos Nginx como proxy inverso para dirigir el tráfico a los servicios adecuados y servir contenido estático de manera eficiente.
-
-```
-# Ejemplo de configuración de Nginx en docker-compose.yml
-nginx:
   build:
-    context: ./nginx
+    context: ./db
     dockerfile: Dockerfile
-  ports:
-    - "80:80"
-  depends_on:
-    - client
-    - server
+  environment:
+    - POSTGRES_USER=${DB_USER}
+    - POSTGRES_PASSWORD=${DB_PASSWORD}
+    - POSTGRES_DB=${DB_NAME}
+  volumes:
+    - postgres_data:/var/lib/postgresql/data
+    - ./db/init-scripts:/docker-entrypoint-initdb.d
+    - ./db/dev-config/postgresql.conf:/etc/postgresql/postgresql.conf:ro
+  command: postgres -c config_file=/etc/postgresql/postgresql.conf
 ```
 
 ### Comunicación entre Servicios
 
-Los servicios se comunican entre sí a través de la red interna que Docker Compose crea automáticamente. Cada servicio puede acceder a otro utilizando el nombre del servicio como nombre de host. Por ejemplo, el cliente puede acceder al servidor mediante `http://server:5000`.
+Los servicios se comunican entre sí a través de la red interna que Docker Compose crea automáticamente. Cada servicio puede acceder a otro utilizando el nombre del servicio como nombre de host. Por ejemplo, el servidor puede acceder a la base de datos mediante `db:5432`.
+
+Al eliminar Nginx, la comunicación entre el cliente y el servidor es directa: el cliente web se comunica con el backend a través de la URL configurada (`NEXT_PUBLIC_API_URL`).
 
 ## Entorno de Desarrollo
 
@@ -168,30 +163,32 @@ Los servicios se comunican entre sí a través de la red interna que Docker Comp
 
 *   **Hot-reloading**: Los cambios en el código se reflejan inmediatamente sin reiniciar los contenedores.
 *   **Volúmenes montados**: Los archivos locales se montan en los contenedores, permitiendo editar el código directamente.
-*   **Depuración facilitada**: Se exponen puertos para facilitar la depuración.
+*   **Depuración facilitada**: Se exponen puertos para facilitar la depuración (puerto 2345 para Go).
 *   **Integración con VS Code**: Posibilidad de desarrollar directamente dentro de los contenedores.
+*   **pgAdmin**: Interfaz web para administrar la base de datos PostgreSQL en desarrollo.
 
 ### Ejecución del Entorno de Desarrollo
 
 Para iniciar el entorno de desarrollo:
 
 ```
-make dev
+make up-dev
 ```
 
-O directamente con Docker Compose:
+O para ver los logs mientras se ejecuta:
 
 ```
-docker compose -f docker-compose.dev.yml up
+make up-dev-logs
 ```
 
 ### Acceso a los Servicios en Desarrollo
 
 *   **Cliente**: [http://localhost:3000](http://localhost:3000)
-*   **Servidor**: [http://localhost:5000](http://localhost:5000)
+*   **Servidor**: [http://localhost:8080](http://localhost:8080)
 *   **Base de datos**: Accesible en `localhost:5432`
+*   **pgAdmin**: [http://localhost:5050](http://localhost:5050)
 
-**Nota**: Estos puertos pueden cambiar según las necesidades del equipo. Siempre consulta el archivo `docker-compose.dev.yml` para confirmar los puertos actuales.
+**Nota**: Estos puertos pueden cambiar según la configuración en el archivo `.env`. Siempre consulta el archivo `docker-compose.dev.yml` para confirmar los puertos actuales.
 
 ## Entorno de Producción
 
@@ -199,60 +196,62 @@ docker compose -f docker-compose.dev.yml up
 
 *   **Multi-stage building**: Las imágenes finales son más ligeras al descartar dependencias de desarrollo.
 *   **Optimización**: Las aplicaciones se compilan y optimizan para rendimiento.
-*   **Seguridad**: Menor superficie de ataque al no exponer servicios innecesarios.
-*   **Nginx como proxy**: Mejora el rendimiento y la seguridad.
+*   **Seguridad**: Uso de imágenes distroless para reducir la superficie de ataque.
+*   **Comunicación directa**: El cliente se comunica directamente con el servidor sin proxies innecesarios.
 
 ### Ejecución del Entorno de Producción
 
 Para iniciar el entorno de producción:
 
 ```
-make prod
+make up
 ```
 
-O directamente con Docker Compose:
+O para reconstruir todas las imágenes:
 
 ```
-docker compose up
+make up-build
 ```
 
 ### Acceso a los Servicios en Producción
 
-*   **Aplicación web**: [http://localhost:80](http://localhost:80)
-*   **API**: [http://localhost:80/api](http://localhost:80/api)
+*   **Cliente web**: [http://localhost:3000](http://localhost:3000)
+*   **API**: [http://localhost:8080](http://localhost:8080)
 
-**Nota**: Estos puertos pueden cambiar según las necesidades del equipo. Siempre consulta el archivo `docker-compose.yml` para confirmar los puertos actuales.
+**Nota**: Estos puertos pueden cambiar según la configuración en el archivo `.env`. Siempre consulta el archivo `docker-compose.yml` para confirmar los puertos actuales.
 
-<html><head></head><body><h2>Comandos de Makefile</h2>
-<p>Nuestro proyecto incluye un Makefile para simplificar las operaciones comunes:</p>
+## Comandos de Makefile
 
-Comando | Descripción
--- | --
-make up | Inicia todos los servicios (optimizado para velocidad)
-make up-build | Inicia todos los servicios con compilaciones nuevas
-make down | Detiene todos los servicios
-make restart | Reinicia todos los servicios (sin reconstruir)
-make logs | Muestra los logs de todos los servicios
-make logs-[servicio] | Muestra los logs de un servicio específico
-make up-dev | Inicia los servicios en modo desarrollo
-make up-dev-logs | Inicia los servicios en modo desarrollo con logs
-make down-dev | Detiene los servicios en modo desarrollo
-make dev-[servicio] | Inicia un servicio específico en modo desarrollo
-make dev-server-watch | Recarga en vivo para desarrollo del servidor
-make dev-client-watch | Recarga en vivo para desarrollo del cliente
-make debug-up | Inicia con salida de depuración habilitada
-make debug-[servicio] | Depura un servicio específico (reconstruye sin caché)
-make rebuild-server | Reconstruye el servicio del servidor (sin caché)
-make rebuild-client | Reconstruye el servicio del cliente (sin caché)
-make reset-db | Solicita confirmación antes de reiniciar la base de datos
-make clean | Limpia solo los contenedores
-make clean-all | Limpia contenedores e imágenes
-make purge | Limpia todo incluyendo volúmenes (PELIGROSO)
-make status | Muestra el estado de los contenedores
-make stats | Muestra el uso de recursos de los contenedores
-make setup | Crea la estructura de directorios del proyecto (si es necesario)
+Nuestro proyecto incluye un Makefile completo para simplificar las operaciones comunes:
 
-</body></html>
+| Comando | Descripción |
+| --- | --- |
+| `make up` | Inicia todos los servicios (optimizado para velocidad) |
+| `make up-build` | Inicia todos los servicios con compilaciones nuevas |
+| `make down` | Detiene todos los servicios |
+| `make restart` | Reinicia todos los servicios (sin reconstruir) |
+| `make logs` | Muestra los logs de todos los servicios |
+| `make logs-%` | Muestra los logs de un servicio específico (ej: `make logs-server`) |
+| `make up-dev` | Inicia los servicios en modo desarrollo |
+| `make up-dev-logs` | Inicia los servicios en modo desarrollo con logs |
+| `make down-dev` | Detiene los servicios en modo desarrollo |
+| `make dev-%` | Inicia un servicio específico en modo desarrollo (ej: `make dev-client`) |
+| `make server-logs` | Muestra los logs del servidor |
+| `make client-logs` | Muestra los logs del cliente |
+| `make restart-server` | Reinicia el servidor para el desarrollo |
+| `make build-run-server` | Compila y ejecuta el servidor con salida |
+| `make debug-up` | Inicia con salida de depuración habilitada |
+| `make debug-%` | Depura un servicio específico (reconstruye sin caché) |
+| `make rebuild-server` | Reconstruye el servicio del servidor (sin caché) |
+| `make rebuild-client` | Reconstruye el servicio del cliente (sin caché) |
+| `make reset-db` | Solicita confirmación antes de reiniciar la base de datos |
+| `make clean` | Limpia solo los contenedores |
+| `make clean-all` | Limpia contenedores e imágenes |
+| `make purge` | Limpia todo incluyendo volúmenes (PELIGROSO) |
+| `make nuke` | Opción nuclear - limpia completamente todo el entorno de Docker (MUY PELIGROSO) |
+| `make status` | Muestra el estado de los contenedores |
+| `make stats` | Muestra el uso de recursos de los contenedores |
+| `make setup` | Crea la estructura de directorios del proyecto (si es necesario) |
 
 ## Comandos Útiles de Docker Compose
 
@@ -293,7 +292,7 @@ docker compose logs server
 docker compose logs -f
 
 # Ejecutar un comando en un servicio
-docker compose exec server bash
+docker compose exec server sh
 
 # Detener todos los servicios
 docker compose down
@@ -342,7 +341,7 @@ VS Code permite desarrollar directamente dentro de los contenedores mediante la 
 
 ### Ejemplo de Configuración para el Cliente
 
-```
+```json
 {
     "name": "Client Dev Environment",
     "dockerComposeFile": ["../docker-compose.dev.yml"],
@@ -363,7 +362,7 @@ VS Code permite desarrollar directamente dentro de los contenedores mediante la 
 
 ### Ejemplo de Configuración para el Servidor
 
-```
+```json
 {
     "name": "Server Dev Environment",
     "dockerComposeFile": ["../docker-compose.dev.yml"],
@@ -377,7 +376,7 @@ VS Code permite desarrollar directamente dentro de los contenedores mediante la 
             ]
         }
     },
-    "forwardPorts": [5000]
+    "forwardPorts": [8080, 2345]
 }
 ```
 
@@ -408,6 +407,14 @@ Si los servicios no pueden comunicarse entre sí:
 2.  Asegúrate de que los servicios dependientes estén iniciados correctamente.
 3.  Verifica la configuración de red en los archivos docker-compose.
 
+### El cliente no puede conectarse al servidor
+
+Si el cliente no puede conectarse al servidor:
+
+1. Verifica que la variable de entorno `NEXT_PUBLIC_API_URL` esté correctamente configurada en el cliente.
+2. Confirma que el servidor esté en ejecución y respondiendo en el puerto correcto.
+3. Comprueba la configuración CORS en el servidor para permitir solicitudes desde el dominio del cliente.
+
 ### Contenedores que No Inician
 
 ```
@@ -431,4 +438,7 @@ docker system prune
 
 # Lo mismo, pero incluye imágenes no utilizadas
 docker system prune -a
+
+# Para una limpieza completa y radical (usar con extrema precaución)
+make nuke
 ```
