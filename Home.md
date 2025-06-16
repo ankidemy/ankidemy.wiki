@@ -26,7 +26,7 @@ Bienvenido a la wiki oficial de Ankidemy. Esta documentación está organizada p
 
 
 ### 📊 Progreso y Desarrollo
-* [Reportes de Progreso](Reportes-Progreso) :construction:
+* [Reporte de Avances](Reportes-Avances) :construction:
   Ofrece actualizaciones regulares sobre el estado del desarrollo, destacando logros recientes, desafíos superados y métricas que demuestran el avance constante hacia los objetivos establecidos.
 
 * [Roadmap del Proyecto](Roadmap) :construction:
