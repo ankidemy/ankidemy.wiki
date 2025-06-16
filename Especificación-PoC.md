@@ -1,7 +1,7 @@
 # Especificación de Requisitos de Software
 ## Para Ankidemy - Versión PoC (Proof of Concept)
 
-**Enlace a especificación MVP inicial:** [./especificaciones.md](./especificaciones.md)
+**Enlace a especificación MVP inicial:** [Especificación Inicial](Especificación)
 
 Versión 2.0  
 Preparado por Ankidemy Team  
