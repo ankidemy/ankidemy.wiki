@@ -6,13 +6,13 @@
 Versión 2.0  
 Preparado por Ankidemy Team  
 Ankidemy  
-Febrero 15, 2025  
+Junio 15, 2025  
 
 ## Historial de Revisiones
 | Nombre         | Fecha          | Razón del Cambio           | Versión |
 |---------------|---------------|-----------------------------|----------|
 | Ankidemy Team | 11/02/2025    | Versión inicial del documento | 1.0      |
-| Ankidemy Team | 15/02/2025    | Actualización para PoC implementado | 2.0      |
+| Ankidemy Team | 15/06/2025    | Actualización para PoC implementado | 2.0      |
 
 ## 1. Introducción
 
