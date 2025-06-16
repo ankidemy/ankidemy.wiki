@@ -21,7 +21,7 @@ Bienvenido a la wiki oficial de Ankidemy. Esta documentación está organizada p
 * [Arquitectura del Sistema](Arquitectura) :construction:
   Presenta la visión arquitectónica completa de Ankidemy, describiendo cómo los componentes principales interactúan para crear una experiencia de aprendizaje cohesiva. Justifica las decisiones tecnológicas tomadas para construir una plataforma escalable y mantenible.
 
-* [Diagramas UML](Diseño-y-modelado) ✅
+* [Diseño y Modelado](Diseño-y-modelado) ✅
   Proporciona representaciones visuales claras de la estructura modular del sistema, los modelos de datos fundamentales y los flujos de información que permiten el funcionamiento eficiente de la plataforma de aprendizaje.
 
 
