@@ -25,7 +25,7 @@ Bienvenido a la wiki oficial de Ankidemy. Esta documentación está organizada p
   Presenta la visión arquitectónica completa de Ankidemy, describiendo cómo los componentes principales interactúan para crear una experiencia de aprendizaje cohesiva. Justifica las decisiones tecnológicas tomadas para construir una plataforma escalable y mantenible.
 
 ### 📊 Progreso y Desarrollo
-* [Reporte de Avances](Reportes-Avances) :construction:
+* [Reporte de Avances](Reportes-Avances) ✅
   Ofrece actualizaciones regulares sobre el estado del desarrollo, destacando logros recientes, desafíos superados y métricas que demuestran el avance constante hacia los objetivos establecidos.
 
 * [Roadmap del Proyecto](Roadmap) :construction:
