@@ -1,4 +1,4 @@
-# Especificación de Requisitos de Software
+# Especificación de Software
 ## Para Ankidemy - Versión PoC (Proof of Concept)
 
 **Enlace a especificación MVP inicial:** [Especificación Inicial](Especificación)
