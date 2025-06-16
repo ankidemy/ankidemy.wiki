@@ -11,7 +11,7 @@ Bienvenido a la wiki oficial de Ankidemy. Esta documentación está organizada p
 * [Visión General del Proyecto](Visión)  ✅
   Explica la misión fundamental de Ankidemy de revolucionar el aprendizaje autodidacta a través de la práctica distribuida y el efecto test. Este documento presenta los objetivos del proyecto, su alcance esperado y el impacto que pretendemos generar en la educación moderna.
 
-* [Especificaciones del MVP](Especificación) ✅
+* [Especificaciones del MVP](Especificación-PoC) ✅
   Define los requerimientos funcionales esenciales que guían el desarrollo del producto mínimo viable. Identifica claramente nuestros usuarios objetivo y establece las métricas de éxito que utilizamos para medir el progreso hacia nuestros objetivos de aprendizaje eficiente.
 
 ### 🎨 Diseño y Arquitectura
