@@ -15,7 +15,7 @@ Bienvenido a la wiki oficial de Ankidemy. Esta documentación está organizada p
   Define los requerimientos funcionales esenciales que guían el desarrollo del producto mínimo viable. Identifica claramente nuestros usuarios objetivo y establece las métricas de éxito que utilizamos para medir el progreso hacia nuestros objetivos de aprendizaje eficiente.
 
 ### 🎨 Diseño y Arquitectura
-* [Consideraciones de Diseño](Consideraciones-de-Diseño) ✅
+* [Consideraciones de Diseño](Consideraciones-de-Diseño) :construction:
   Documenta los principios de experiencia de usuario que priorizan la facilidad de uso y la efectividad del aprendizaje. Explica las decisiones de diseño que optimizan la retención de conocimientos y la motivación del usuario.
 
 * [Diseño y Modelado](Diseño-y-modelado) ✅
