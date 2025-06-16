@@ -15,21 +15,23 @@ Bienvenido a la wiki oficial de Ankidemy. Esta documentación está organizada p
   Define los requerimientos funcionales esenciales que guían el desarrollo del producto mínimo viable. Identifica claramente nuestros usuarios objetivo y establece las métricas de éxito que utilizamos para medir el progreso hacia nuestros objetivos de aprendizaje eficiente.
 
 ### 🎨 Diseño y Arquitectura
+* [Consideraciones de Diseño](Consideraciones-de-Diseño.md) :construction:
+  Documenta los principios de experiencia de usuario que priorizan la facilidad de uso y la efectividad del aprendizaje. Explica las decisiones de diseño que optimizan la retención de conocimientos y la motivación del usuario.
+
 * [Arquitectura del Sistema](Arquitectura.md) :construction:
   Presenta la visión arquitectónica completa de Ankidemy, describiendo cómo los componentes principales interactúan para crear una experiencia de aprendizaje cohesiva. Justifica las decisiones tecnológicas tomadas para construir una plataforma escalable y mantenible.
 
 * [Diagramas UML](Diagramas-UML.md) ✅
   Proporciona representaciones visuales claras de la estructura modular del sistema, los modelos de datos fundamentales y los flujos de información que permiten el funcionamiento eficiente de la plataforma de aprendizaje.
 
-* [Consideraciones de Diseño](Consideraciones-de-Diseño.md) :construction:
-  Documenta los principios de experiencia de usuario que priorizan la facilidad de uso y la efectividad del aprendizaje. Explica las decisiones de diseño que optimizan la retención de conocimientos y la motivación del usuario.
 
 ### 📊 Progreso y Desarrollo
+* [Reportes de Progreso](Reportes-Progreso.md) :construction:
+  Ofrece actualizaciones regulares sobre el estado del desarrollo, destacando logros recientes, desafíos superados y métricas que demuestran el avance constante hacia los objetivos establecidos.
+
 * [Roadmap del Proyecto](Roadmap.md) :construction:
   Presenta la planificación estratégica del desarrollo de Ankidemy, incluyendo hitos clave, cronogramas de implementación y las versiones futuras que expandirán las capacidades de la plataforma según las necesidades identificadas.
 
-* [Reportes de Progreso](Reportes-Progreso.md) :construction:
-  Ofrece actualizaciones regulares sobre el estado del desarrollo, destacando logros recientes, desafíos superados y métricas que demuestran el avance constante hacia los objetivos establecidos.
 
 * [Changelog](Changelog.md) :construction:
   Mantiene un registro histórico detallado de todas las versiones liberadas, documentando nuevas funcionalidades implementadas, mejoras de rendimiento y correcciones que han mejorado la estabilidad del sistema.
@@ -43,52 +45,6 @@ Bienvenido a la wiki oficial de Ankidemy. Esta documentación está organizada p
 
 * [Créditos y Reconocimientos](Creditos.md) :construction:
   Honra las contribuciones valiosas de todos los miembros de la comunidad, desarrolladores, investigadores y usuarios que han ayudado a hacer realidad la visión de Ankidemy.
-
----
-
-## 👨‍💻 Documentación para Desarrolladores
-*Para el equipo de desarrollo y contribuidores técnicos*
-
-### 🚀 Configuración Inicial
-* [Guía de Configuración del Entorno](Configuracion-Entorno.md) :construction:
-  Proporciona instrucciones paso a paso para configurar un entorno de desarrollo completo y funcional. Cubre requisitos del sistema, instalación de dependencias y configuración inicial necesaria para contribuir efectivamente al proyecto.
-
-* [Docker y Containerización](Docker-Compose.md) ✅
-  Documenta el uso de Docker Compose para mantener consistencia entre diferentes entornos de desarrollo. Explica la configuración de contenedores, estrategias de desarrollo local y procesos de deployment que garantizan reproducibilidad.
-
-### 🔧 Stack Tecnológico
-* [Tecnologías y Dependencias](Stack-Tecnologico.md) :construction:
-  Describe exhaustivamente el stack tecnológico completo de Ankidemy, desde el frontend construido con Next.js y React hasta el backend desarrollado en Go con Gin, incluyendo PostgreSQL y todas las herramientas que facilitan el desarrollo.
-
-* [Arquitectura Técnica](Arquitectura-Tecnica.md) :construction:
-  Profundiza en los patrones arquitectónicos implementados, explicando la comunicación entre microservicios, estrategias de escalabilidad y optimizaciones de performance que mantienen el sistema robusto bajo carga.
-
-### 📋 Guías de Desarrollo
-* [Estándares de Código](Estandares-Codigo.md) :construction:
-  Define las convenciones de código, estructura de archivos y mejores prácticas que todos los desarrolladores deben seguir para mantener la calidad y consistencia del código base a medida que el equipo crece.
-
-* [Flujos de Trabajo](Flujos-Trabajo.md) :construction:
-  Establece los procesos de desarrollo, incluyendo estrategias de branching, procedimientos de code review e integración continua que mantienen la estabilidad del código mientras permiten desarrollo ágil.
-
-* [Testing y Calidad](Testing.md) :construction:
-  Describe las estrategias de testing automatizado, configuración de pruebas unitarias e integración, y métricas de cobertura que aseguran la confiabilidad y mantenibilidad del software.
-
-### 🔌 APIs y Referencias
-* [Documentación de APIs](APIs.md) :construction:
-  Especifica todos los endpoints REST disponibles, esquemas de datos utilizados y mecanismos de autenticación que permiten la comunicación segura y eficiente entre el frontend y backend.
-
-* [Base de Datos](Base-Datos.md) :construction:
-  Documenta el esquema completo de la base de datos, estrategias de migración y consultas optimizadas que garantizan performance y integridad de los datos de aprendizaje.
-
-* [Troubleshooting](Troubleshooting.md) :construction:
-  Proporciona soluciones a problemas comunes de desarrollo, herramientas de debugging recomendadas y técnicas para identificar y resolver issues de performance de manera eficiente.
-
-### 🚀 Deployment y DevOps
-* [Ambientes de Deployment](Deployment.md) :construction:
-  Describe la configuración y gestión de diferentes ambientes desde desarrollo local hasta producción, incluyendo estrategias de monitoreo, logging y mantenimiento que aseguran alta disponibilidad.
-
-* [CI/CD Pipeline](CICD.md) :construction:
-  Detalla la automatización completa del proceso de integración y deployment, incluyendo testing automatizado, builds optimizados y estrategias de release que minimizan riesgos y tiempos de inactividad.
 
 ---
 
@@ -135,6 +91,52 @@ Bienvenido a la wiki oficial de Ankidemy. Esta documentación está organizada p
 
 * [Solución de Problemas](Soporte-Usuario.md) :construction:
   Proporciona recursos completos para diagnosticar y resolver dificultades técnicas, optimizar la experiencia de usuario y obtener el máximo beneficio de las capacidades de la plataforma.
+
+---
+
+## 👨‍💻 Documentación para Desarrolladores
+*Para el equipo de desarrollo y contribuidores técnicos*
+
+### 🚀 Configuración Inicial
+* [Guía de Configuración del Entorno](Configuracion-Entorno.md) :construction:
+  Proporciona instrucciones paso a paso para configurar un entorno de desarrollo completo y funcional. Cubre requisitos del sistema, instalación de dependencias y configuración inicial necesaria para contribuir efectivamente al proyecto.
+
+* [Docker y Containerización](Docker-Compose.md) ✅
+  Documenta el uso de Docker Compose para mantener consistencia entre diferentes entornos de desarrollo. Explica la configuración de contenedores, estrategias de desarrollo local y procesos de deployment que garantizan reproducibilidad.
+
+### 🔧 Stack Tecnológico
+* [Tecnologías y Dependencias](Stack-Tecnologico.md) :construction:
+  Describe exhaustivamente el stack tecnológico completo de Ankidemy, desde el frontend construido con Next.js y React hasta el backend desarrollado en Go con Gin, incluyendo PostgreSQL y todas las herramientas que facilitan el desarrollo.
+
+* [Arquitectura Técnica](Arquitectura-Tecnica.md) :construction:
+  Profundiza en los patrones arquitectónicos implementados, explicando la comunicación entre microservicios, estrategias de escalabilidad y optimizaciones de performance que mantienen el sistema robusto bajo carga.
+
+### 📋 Guías de Desarrollo
+* [Estándares de Código](Estandares-Codigo.md) :construction:
+  Define las convenciones de código, estructura de archivos y mejores prácticas que todos los desarrolladores deben seguir para mantener la calidad y consistencia del código base a medida que el equipo crece.
+
+* [Flujos de Trabajo](Flujos-Trabajo.md) :construction:
+  Establece los procesos de desarrollo, incluyendo estrategias de branching, procedimientos de code review e integración continua que mantienen la estabilidad del código mientras permiten desarrollo ágil.
+
+* [Testing y Calidad](Testing.md) :construction:
+  Describe las estrategias de testing automatizado, configuración de pruebas unitarias e integración, y métricas de cobertura que aseguran la confiabilidad y mantenibilidad del software.
+
+### 🔌 APIs y Referencias
+* [Documentación de APIs](APIs.md) :construction:
+  Especifica todos los endpoints REST disponibles, esquemas de datos utilizados y mecanismos de autenticación que permiten la comunicación segura y eficiente entre el frontend y backend.
+
+* [Base de Datos](Base-Datos.md) :construction:
+  Documenta el esquema completo de la base de datos, estrategias de migración y consultas optimizadas que garantizan performance y integridad de los datos de aprendizaje.
+
+* [Troubleshooting](Troubleshooting.md) :construction:
+  Proporciona soluciones a problemas comunes de desarrollo, herramientas de debugging recomendadas y técnicas para identificar y resolver issues de performance de manera eficiente.
+
+### 🚀 Deployment y DevOps
+* [Ambientes de Deployment](Deployment.md) :construction:
+  Describe la configuración y gestión de diferentes ambientes desde desarrollo local hasta producción, incluyendo estrategias de monitoreo, logging y mantenimiento que aseguran alta disponibilidad.
+
+* [CI/CD Pipeline](CICD.md) :construction:
+  Detalla la automatización completa del proceso de integración y deployment, incluyendo testing automatizado, builds optimizados y estrategias de release que minimizan riesgos y tiempos de inactividad.
 
 ---
 
