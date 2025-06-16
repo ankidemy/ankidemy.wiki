@@ -262,7 +262,7 @@ El PoC establece una base sólida para el desarrollo del MVP, con:
 - **Endpoints API**: 45+ endpoints funcionales
 - **Tablas de BD**: 15 tablas principales + auxiliares
 - **Componentes React**: 50+ componentes modulares
-- **Tiempo de desarrollo**: 3 meses con equipo de 2 desarrolladores
+- **Tiempo de desarrollo**: 4 meses con equipo de 5 desarrolladores
 
 ### Apéndice C: Enlaces de Referencia
 - **API Documentation**: [./API.md](./API.md)
