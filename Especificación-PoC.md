@@ -267,5 +267,3 @@ El PoC establece una base sólida para el desarrollo del MVP, con:
 ### Apéndice C: Enlaces de Referencia
 - **API Documentation**: [./API.md](./API.md)
 - **API Cheatsheet**: [./API-Cheatsheet.md](./API-Cheatsheet.md)
-- **Project Structure**: [./tree.txt](./tree.txt)
-- **Especificación MVP Original**: [./especificaciones.md](./especificaciones.md)
