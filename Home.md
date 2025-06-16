@@ -19,7 +19,7 @@ Bienvenido a la wiki oficial de Ankidemy. Esta documentación está organizada p
   Documenta los principios de experiencia de usuario que priorizan la facilidad de uso y la efectividad del aprendizaje. Explica las decisiones de diseño que optimizan la retención de conocimientos y la motivación del usuario.
 
 * [Diseño y Modelado Preliminar](Diseño-y-modelado) ✅
-  Proporciona representaciones visuales claras de la estructura modular del sistema, los modelos de datos fundamentales y los flujos de información que permiten el funcionamiento eficiente de la plataforma de aprendizaje.
+  Proporciona representaciones visuales claras de la estructura modular del sistema, los modelos de datos fundamentales y los flujos de información con los que se ideó el funcionamiento eficiente de la plataforma de aprendizaje desde un principio.
 
 * [Arquitectura del Sistema](Arquitectura) ✅
   Presenta la visión arquitectónica completa de Ankidemy, describiendo cómo los componentes principales interactúan para crear una experiencia de aprendizaje cohesiva. Justifica las decisiones tecnológicas tomadas para construir una plataforma escalable y mantenible.
